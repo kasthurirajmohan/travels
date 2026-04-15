@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SA Travels | Temple & Outdoor Tour Specialists - Premium Fleet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: #1a1a2e;
+            padding: 0.8rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            color: #e6b800;
+            font-size: 1.6rem;
+        }
+
+        .logo h1 span {
+            color: white;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            color: #aaa;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #f0f0f0;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links li a:hover {
+            color: #e6b800;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .mobile-number {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 40px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .mobile-number:hover {
+            background: #e6b800;
+            color: #1a1a2e;
+        }
+
+        .whatsapp-icon-professional {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-icon-professional:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-icon-professional svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background: #1a1a2e;
+            padding: 1rem 0;
+            z-index: 999;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .mobile-menu ul li {
+            padding: 12px 0;
+        }
+
+        .mobile-menu ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .mobile-menu ul li a:hover {
+            color: #e6b800;
+        }
+
+        /* Slideshow */
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .slideshow-container {
+                height: 80vh;
+            }
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide1 { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('image/pexels-vijay-richhiya-2155208704-36771235.jpg'); }
+        .slide2 { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('image/OIP.webp'); }
+        .slide3 { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('image/OIP.jpg'); }
+        .slide4 { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('image/Munnar-Hills.jpg'); }
+        .slide5 { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('image/Kodaikanal_CoakersWalk (12).JPG'); }
+        .slide6 { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('image/botanical-gardens-featured.jpg'); }
+        .slide7 { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('image/kanyakumari.jpg'); }
+
+        .slide-text {
+            position: absolute;
+            bottom: 25%;
+            left: 8%;
+            right: 8%;
+            color: white;
+            text-align: center;
+        }
+
+        .slide-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .slide-text p {
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .dots {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .dot.active-dot {
+            background: #e6b800;
+            width: 25px;
+            border-radius: 10px;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 5rem 6%;
+            background: #ffffff;
+        }
+
+        .section-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #e6b800;
+            margin: 0.8rem auto 0;
+            border-radius: 4px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .about-grid {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-image {
+            flex: 1.2;
+            min-width: 280px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: #e6b800;
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            color: #4a4a5a;
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8f9fc;
+            padding: 10px 15px;
+            border-radius: 50px;
+        }
+
+        .feature-text {
+            font-weight: 500;
+            color: #1a1a2e;
+        }
+
+        .about-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .btn-about {
+            display: inline-block;
+            background: #1a1a2e;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-about:hover {
+            background: #e6b800;
+            color: #1a1a2e;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1a1a2e;
+            color: #1a1a2e;
+        }
+
+        .btn-outline:hover {
+            background: #1a1a2e;
+            color: white;
+        }
+
+        /* Vehicles Section */
+        .vehicles-section {
+            padding: 5rem 6%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vehicles-section .section-title {
+            color: white;
+        }
+
+        .vehicles-section .section-subtitle {
+            color: #cbd5e1;
+        }
+
+        .vehicles-section .section-title:after {
+            background: #e6b800;
+        }
+
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 1200px) {
+            .vehicles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .vehicles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .premium-vehicle-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .premium-vehicle-card:hover {
+            transform: translateY(-15px);
+            border-color: #e6b800;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .vehicle-image-wrapper {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .vehicle-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .premium-vehicle-card:hover .vehicle-image {
+            transform: scale(1.1);
+        }
+
+        .img-innova { background-image: url('image/toyato.jpg'); background-size: cover; }
+        .img-tempo { background-image: url('image/tempo.jpg'); background-size:cover; }
+        .img-xylo { background-image: url('image/xlo.webp'); background-size: cover; }
+        .img-sedan { background-image: url('image/dezire.webp'); background-size: cover; }
+
+        .vehicle-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e6b800;
+            color: #1a1a2e;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            z-index: 2;
+        }
+
+        .vehicle-price {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #e6b800;
+            z-index: 2;
+        }
+
+        .vehicle-info-premium {
+            padding: 1.8rem;
+        }
+
+        .vehicle-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 0.3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .vehicle-seats {
+            background: rgba(230, 184, 0, 0.2);
+            color: #e6b800;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .vehicle-desc-premium {
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin: 0.8rem 0 1rem;
+        }
+
+        .vehicle-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .spec {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 25px;
+            font-size: 0.7rem;
+            color: #e2e8f0;
+        }
+
+        .btn-vehicle-premium {
+            width: 100%;
+            background: linear-gradient(135deg, #e6b800, #b8860b);
+            border: none;
+            padding: 14px;
+            border-radius: 50px;
+            color: #1a1a2e;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-vehicle-premium:hover {
+            transform: scale(0.98);
+            background: linear-gradient(135deg, #ffcc00, #d4a000);
+        }
+
+        /* Why Choose Us */
+        .why-section {
+            padding: 5rem 6%;
+            background: #f0f4f8;
+        }
+
+        .why-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .why-left {
+            flex: 1;
+        }
+
+        .why-left h2 {
+            font-size: 2.2rem;
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+        }
+
+        .why-left h2 span {
+            color: #e6b800;
+        }
+
+        .why-left p {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .points-list {
+            list-style: none;
+        }
+
+        .points-list li {
+            margin-bottom: 0.8rem;
+            color: #2d3748;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .points-list li::before {
+            content: "✓";
+            color: #e6b800;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .why-right {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .why-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .why-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: #e6b800;
+        }
+
+        .why-card h4 {
+            font-size: 1.1rem;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .why-card p {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 900px) {
+            .why-right {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Kumbakonam Section */
+        .kumbakonam-section {
+            padding: 5rem 6%;
+            background: linear-gradient(135deg, #fef9f0 0%, #ffffff 100%);
+        }
+
+        .temples-showcase {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 1100px) {
+            .temples-showcase { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .temples-showcase { grid-template-columns: 1fr; }
+        }
+
+        .temple-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .temple-card:hover { transform: translateY(-6px); }
+
+        .temple-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .img-suryanar { background-image: url('image/suriyan.webp'); background-size: cover; }
+        .img-kumbeswarar { background-image: url('image/kumbeswarar.webp'); background-size: cover; }
+        .img-sarangapani { background-image: url('image/sarngapani.webp'); background-size: cover; }
+        .img-shani { background-image: url('image/saniswarar.jpg'); background-size: cover; }
+
+        .temple-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #f59e0b;
+            color: #0f172a;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+        }
+
+        .temple-content { padding: 1.2rem; }
+        .temple-content h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+        .temple-location { font-size: 0.7rem; color: #f59e0b; font-weight: 600; margin-bottom: 0.5rem; }
+        .temple-desc { font-size: 0.8rem; color: #475569; margin-bottom: 0.8rem; }
+
+        .btn-enq {
+            background: #0f172a;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-enq:hover { background: #f59e0b; color: #0f172a; }
+
+        .view-all-container { text-align: center; margin: 1.5rem 0; }
+        .view-all-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #0f172a;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+        .view-all-btn:hover { background: #f59e0b; color: #0f172a; gap: 14px; }
+
+        /* Testimonials Carousel */
+        .testimonials-section {
+            padding: 5rem 6%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            position: relative;
+        }
+
+        .testimonials-section .section-title {
+            color: white;
+        }
+
+        .testimonials-section .section-subtitle {
+            color: #cbd5e1;
+        }
+
+        .testimonials-carousel {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 30px;
+        }
+
+        .testimonials-slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .testimonial-rating {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 4px;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: #e6b800;
+            font-size: 1rem;
+        }
+
+        .testimonial-location {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            margin-top: 0.3rem;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(230, 184, 0, 0.8);
+            color: #1a1a2e;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.8rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            z-index: 10;
+            border: none;
+        }
+
+        .carousel-btn:hover {
+            background: #e6b800;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-prev {
+            left: -60px;
+        }
+
+        .carousel-next {
+            right: -60px;
+        }
+
+        @media (max-width: 1000px) {
+            .carousel-prev { left: 10px; }
+            .carousel-next { right: 10px; }
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-dot.active-dot {
+            background: #e6b800;
+            width: 30px;
+            border-radius: 10px;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: linear-gradient(135deg, #e6b800, #b8860b);
+            padding: 4rem 6%;
+            text-align: center;
+            color: #1a1a2e;
+        }
+
+        .cta-banner h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .btn-cta {
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-cta-call {
+            background: #1a1a2e;
+            color: white;
+        }
+
+        .btn-cta-wa {
+            background: white;
+            color: #1a1a2e;
+        }
+
+        .btn-cta-call:hover, .btn-cta-wa:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer with Contact Form and Location */
+        .footer {
+            background: #0f172a;
+            padding: 3rem 6% 1.5rem;
+            color: #94a3b8;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            color: #e6b800;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #94a3b8;
+            text-decoration: none;
+            line-height: 1.8;
+            display: block;
+        }
+
+        .footer-col a:hover {
+            color: #e6b800;
+        }
+
+        .contact-info {
+            margin-top: 1rem;
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Google Map Styles */
+        .map-container {
+            margin-top: 1rem;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+        }
+
+        .location-link {
+            display: inline-block;
+            margin-top: 0.8rem;
+            color: #e6b800 !important;
+            font-size: 0.85rem;
+        }
+
+        .location-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Contact Form Styles */
+        .contact-form {
+            margin-top: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            background: #1e293b;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #e6b800;
+            box-shadow: 0 0 0 2px rgba(230, 184, 0, 0.2);
+        }
+
+        .form-group input::placeholder, .form-group textarea::placeholder {
+            color: #64748b;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #e6b800, #b8860b);
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            color: #1a1a2e;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: scale(0.98);
+            background: linear-gradient(135deg, #ffcc00, #d4a000);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .social-icon:hover {
+            background: #e6b800;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .about-grid { flex-direction: column; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 0.8rem 4%; }
+            .logo h1 { font-size: 1.2rem; }
+            .slide-text h2 { font-size: 1.5rem; }
+            .section-title { font-size: 1.8rem; }
+            .mobile-number { display: none; }
+            .cta-banner h2 { font-size: 1.5rem; }
+            .testimonial-text { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <h1>SA <span> TRAVELS</span></h1>
+            <p>TEMPLE | OUTDOOR | TOUR SPECIALISTS</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#vehicles">Vehicles</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+            <a href="tel:+9190877547753" class="mobile-number"> +91 90805 47753</a>
+            <a href="https://wa.me/9190877547753" target="_blank" class="whatsapp-icon-professional">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.032 2.001c-5.514 0-9.999 4.485-9.999 9.999 0 1.768.461 3.502 1.337 5.026l-1.371 4.127 4.218-1.321c1.477.858 3.135 1.311 4.815 1.311 5.514 0 9.999-4.485 9.999-9.999 0-5.514-4.485-9.999-9.999-9.999zm0 18.397c-1.478 0-2.931-.395-4.177-1.136l-.3-.178-2.513.787.811-2.451-.195-.312c-.794-1.239-1.213-2.657-1.213-4.119 0-4.611 3.753-8.364 8.364-8.364s8.364 3.753 8.364 8.364-3.753 8.364-8.364 8.364zm4.587-6.26c-.251-.126-1.488-.734-1.719-.818-.231-.084-.399-.126-.567.126-.168.252-.652.818-.799.986-.147.168-.294.189-.545.063-.251-.126-1.06-.391-2.019-1.247-.747-.667-1.251-1.49-1.398-1.742-.147-.252-.016-.388.111-.513.113-.113.251-.294.377-.441.126-.147.168-.252.252-.42.084-.168.042-.315-.021-.441-.063-.126-.567-1.367-.777-1.872-.205-.493-.414-.426-.567-.434-.147-.008-.315-.008-.483-.008-.168 0-.441.063-.672.315-.231.252-.882.861-.882 2.101 0 1.24.904 2.439 1.03 2.608.126.168 1.779 2.716 4.311 3.809.602.26 1.072.416 1.439.533.604.189 1.154.162 1.588.098.484-.072 1.488-.609 1.698-1.197.21-.588.21-1.092.147-1.197-.063-.105-.231-.168-.482-.294z"/>
+                </svg>
+            </a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#" onclick="closeMenu()">Home</a></li>
+            <li><a href="#about" onclick="closeMenu()">About</a></li>
+            <li><a href="#vehicles" onclick="closeMenu()">Vehicles</a></li>
+            <li><a href="#destinations" onclick="closeMenu()">Destinations</a></li>
+            <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+            <li><a href="tel:+9190877547753" onclick="closeMenu()"> Call: +91 90805 47753</a></li>
+        </ul>
+    </div>
+
+    <!-- Slideshow -->
+    <div class="slideshow-container">
+        <div class="slide slide1 active"><div class="slide-text"><h2>Sri Venkateswara Swamy Temple</h2><p>Tirupati Balaji Darshan • Special VIP Break Darshan Available</p></div></div>
+        <div class="slide slide2"><div class="slide-text"><h2>Sabarimala Ayyappa Temple</h2><p>Holy 18 Steps • Makaravilakku Season Special Package</p></div></div>
+        <div class="slide slide3"><div class="slide-text"><h2>Palani Murugan Temple</h2><p>Hill Temple • Rope Car Service • 1008 Padai Veedu</p></div></div>
+        <div class="slide slide4"><div class="slide-text"><h2>Munnar - Kerala Hill Station</h2><p>Tea Gardens • Mattupetty Dam • Echo Point</p></div></div>
+        <div class="slide slide5"><div class="slide-text"><h2>Kodaikanal - Princess of Hill Stations</h2><p>Coaker's Walk • Bryant Park • Silver Cascade</p></div></div>
+        <div class="slide slide6"><div class="slide-text"><h2>Ooty - Queen of Nilgiris</h2><p>Doddabetta Peak • Botanical Garden • Ooty Lake</p></div></div>
+        <div class="slide slide7"><div class="slide-text"><h2>Kanyakumari - Triveni Sangamam</h2><p>Vivekananda Rock • Thiruvalluvar Statue • Sunrise View</p></div></div>
+        <div class="dots">
+            <span class="dot active-dot" onclick="currentSlide(0)"></span><span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span><span class="dot" onclick="currentSlide(3)"></span>
+            <span class="dot" onclick="currentSlide(4)"></span><span class="dot" onclick="currentSlide(5)"></span>
+            <span class="dot" onclick="currentSlide(6)"></span>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="section-container">
+            <h2 class="section-title">About SA Travels</h2>
+            <div class="section-subtitle">Your trusted partner for divine temple tours & scenic outdoor getaways</div>
+            <div class="about-grid">
+                <div class="about-image"><img src="image/pexels-capture-crew-2153847797-33827328.jpg" alt="SA Travels"></div>
+                <div class="about-content">
+                    <h3>Journey with Devotion & Comfort</h3>
+                    <p>SA Travels has been serving thousands of devotees and travel enthusiasts across South India. We specialize in curated temple tours — from the sacred hills of Tirupati, Sabarimala, Palani to the serene backwaters and misty mountains of Munnar, Kodaikanal, Ooty and Kanyakumari.</p>
+                    <div class="feature-list">
+                        <div class="feature-item"><span class="feature-text">10+ Years of Temple Tour Expertise</span></div>
+                        <div class="feature-item"><span class="feature-text">AC/Non-AC Luxury Vehicles</span></div>
+                        <div class="feature-item"><span class="feature-text">VIP Darshan Assistance</span></div>
+                        <div class="feature-item"><span class="feature-text">24/7 On-Road Support</span></div>
+                    </div>
+                    <div class="about-buttons">
+                        <a href="tel:+9190877547753" class="btn-about">Call Owner Suman</a>
+                        <a href="https://wa.me/9190877547753" target="_blank" class="btn-about btn-outline">WhatsApp Enquiry</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vehicles Section -->
+    <section class="vehicles-section" id="vehicles">
+        <div class="section-container">
+            <h2 class="section-title"> Our Premium Fleet</h2>
+            <div class="section-subtitle">Travel in comfort, safety & style — Each vehicle is separately maintained for your best experience</div>
+            <div class="vehicles-grid">
+                <div class="premium-vehicle-card" onclick="bookVehicle('Toyota Innova Crysta')">
+                    <div class="vehicle-image-wrapper"><div class="vehicle-image img-innova"></div><span class="vehicle-tag"> MOST PREFERRED</span><span class="vehicle-price">Best Price</span></div>
+                    <div class="vehicle-info-premium"><div class="vehicle-name">Toyota Innova Crysta<span class="vehicle-seats"> 7 Seater</span></div><p class="vehicle-desc-premium">Luxury MUV with captain seats, perfect for family pilgrimage & outstation tours.</p><div class="vehicle-specs"><span class="spec"> AC</span><span class="spec">USB</span><span class="spec">Reclining</span><span class="spec">Large Boot</span></div><button class="btn-vehicle-premium"> Book Now →</button></div>
+                </div>
+                <div class="premium-vehicle-card" onclick="bookVehicle('Tempo Traveller')">
+                    <div class="vehicle-image-wrapper"><div class="vehicle-image img-tempo"></div><span class="vehicle-tag"> GROUP SPECIAL</span><span class="vehicle-price"> Group Discount</span></div>
+                    <div class="vehicle-info-premium"><div class="vehicle-name">Tempo Traveller<span class="vehicle-seats"> 12/17 Seater</span></div><p class="vehicle-desc-premium">Spacious push-back seats, ample legroom. Ideal for large families & temple groups.</p><div class="vehicle-specs"><span class="spec"> AC</span><span class="spec"> PA System</span><span class="spec">Charging</span><span class="spec"> Reading Lamps</span></div><button class="btn-vehicle-premium"> Book Now →</button></div>
+                </div>
+                <div class="premium-vehicle-card" onclick="bookVehicle('Mahindra Xylo')">
+                    <div class="vehicle-image-wrapper"><div class="vehicle-image img-xylo"></div><span class="vehicle-tag"> FAMILY COMFORT</span><span class="vehicle-price"> Budget Friendly</span></div>
+                    <div class="vehicle-info-premium"><div class="vehicle-name">Mahindra Xylo<span class="vehicle-seats"> 7 Seater</span></div><p class="vehicle-desc-premium">Perfect for family tours & long travel. Spacious interiors with good luggage space.</p><div class="vehicle-specs"><span class="spec"> AC</span><span class="spec"> Charging</span><span class="spec"> Large Boot</span><span class="spec"> Music</span></div><button class="btn-vehicle-premium"> Book Now →</button></div>
+                </div>
+                <div class="premium-vehicle-card" onclick="bookVehicle('Swift Dezire')">
+                    <div class="vehicle-image-wrapper"><div class="vehicle-image img-sedan"></div><span class="vehicle-tag"> ECONOMY PLUS</span><span class="vehicle-price">Best Deal</span></div>
+                    <div class="vehicle-info-premium"><div class="vehicle-name">Swift Dezire<span class="vehicle-seats"> 4 Seater</span></div><p class="vehicle-desc-premium">Best for city rides & small family trips. Affordable rates with AC comfort.</p><div class="vehicle-specs"><span class="spec"> AC</span><span class="spec"> Bluetooth</span><span class="spec"> GPS</span><span class="spec"> Lowest Price</span></div><button class="btn-vehicle-premium"> Book Now →</button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-section">
+        <div class="why-container">
+            <div class="why-left">
+                <h2>Why Choose <span>SA Travels?</span></h2>
+                <p>We provide safe, comfortable and affordable travel services for temple visits and outdoor tours across South India.</p>
+                <ul class="points-list">
+                    <li>Trusted by 1000+ Customers</li>
+                    <li>Experienced Drivers</li>
+                    <li>24/7 Customer Support</li>
+                    <li>Affordable Pricing</li>
+                </ul>
+            </div>
+            <div class="why-right">
+                <div class="why-card"><h4>Pilgrimage Experts</h4><p>10+ years temple tour experience</p></div>
+                <div class="why-card"><h4>Premium Fleet</h4><p>Well-maintained vehicles</p></div>
+                <div class="why-card"><h4>Punctual Service</h4><p>On-time pickup & drop</p></div>
+                <div class="why-card"><h4>Safe Travel</h4><p>Clean & hygienic vehicles</p></div>
+                <div class="why-card"><h4>Best Pricing</h4><p>No hidden charges</p></div>
+                <div class="why-card"><h4>Custom Packages</h4><p>Flexible plans for you</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kumbakonam Section -->
+    <section class="kumbakonam-section" id="destinations">
+        <div class="section-header" style="text-align: center;">
+            <h2> <span style="color:#f59e0b;">Kumbakonam</span> & Navagraha Temples</h2>
+            <p>Explore the sacred Navagraha (9 planetary) temples and ancient Chola shrines</p>
+        </div>
+        <br><br>
+        <div class="temples-showcase">
+            <div class="temple-card" onclick="planTrip('Suryanar Kovil')"><div class="temple-img img-suryanar"><span class="temple-badge">Navagraha</span></div><div class="temple-content"><h3>Suryanar Kovil </h3><div class="temple-location"> Near Kumbakonam</div><p class="temple-desc">Lord Sun temple. Sunday special prayers.</p><button class="btn-enq"> Enquire Now</button></div></div>
+            <div class="temple-card" onclick="planTrip('Kumbeswarar Temple')"><div class="temple-img img-kumbeswarar"><span class="temple-badge">Shiva Temple</span></div><div class="temple-content"><h3>Kumbeswarar Temple</h3><div class="temple-location">Kumbakonam Town</div><p class="temple-desc">Kumbakonam's most ancient temple.</p><button class="btn-enq"> Enquire Now</button></div></div>
+            <div class="temple-card" onclick="planTrip('Sarangapani Temple')"><div class="temple-img img-sarangapani"><span class="temple-badge">Divya Desam</span></div><div class="temple-content"><h3>Sarangapani Temple</h3><div class="temple-location"> Kumbakonam Town</div><p class="temple-desc">One of the 108 Divya Desams.</p><button class="btn-enq"> Enquire Now</button></div></div>
+            <div class="temple-card" onclick="planTrip('Thirunallar Shani Temple')"><div class="temple-img img-shani"><span class="temple-badge">Navagraha</span></div><div class="temple-content"><h3>Thirunallar Shani Temple</h3><div class="temple-location">Thirunallar</div><p class="temple-desc">Most famous Shani temple.</p><button class="btn-enq"> Enquire Now</button></div></div>
+        </div>
+        <div class="view-all-container"><a href="temple.html" class="view-all-btn">View All Temples →</a></div>
+    </section>
+
+    <!-- Testimonials Carousel -->
+    <section class="testimonials-section">
+        <div class="section-container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="section-subtitle" style="color: #cbd5e1;">Trusted by thousands of devotees & travelers</div>
+            
+            <div class="testimonials-carousel">
+                <div class="testimonials-slider" id="testimonialSlider">
+                    <div class="testimonial-slide"><div class="testimonial-rating">★★★★★</div><p class="testimonial-text">"Excellent service! We booked Innova for Tirupati trip. Driver was very professional and helpful. VIP darshan arrangement was seamless."</p><p class="testimonial-author">- Ramesh K.</p><p class="testimonial-location">Chennai</p></div>
+                    <div class="testimonial-slide"><div class="testimonial-rating">★★★★★</div><p class="testimonial-text">"Best travel agency for Sabarimala. They took care of everything from accommodation to darshan. The vehicle was clean and driver knew all the routes perfectly."</p><p class="testimonial-author">- Suresh P.</p><p class="testimonial-location">Bangalore</p></div>
+                    <div class="testimonial-slide"><div class="testimonial-rating">★★★★★</div><p class="testimonial-text">"Very affordable rates and clean vehicles. We did Kumbakonam Navagraha tour with Tempo Traveller. Great experience! Highly recommended."</p><p class="testimonial-author">- Meena S.</p><p class="testimonial-location">Coimbatore</p></div>
+                    <div class="testimonial-slide"><div class="testimonial-rating">★★★★★</div><p class="testimonial-text">"Wonderful experience with SA Travels for our Munnar trip. The car was in excellent condition and the driver was very knowledgeable."</p><p class="testimonial-author">- Priya R.</p><p class="testimonial-location">Hyderabad</p></div>
+                    <div class="testimonial-slide"><div class="testimonial-rating">★★★★★</div><p class="testimonial-text">"Professional and trustworthy travel service. Booked for Palani temple trip. Everything went smoothly from pickup to drop."</p><p class="testimonial-author">- Venkatesh M.</p><p class="testimonial-location">Madurai</p></div>
+                    <div class="testimonial-slide"><div class="testimonial-rating">★★★★★</div><p class="testimonial-text">"SA Travels made our Ooty trip memorable. The tempo traveller was very comfortable for our family of 15. Will book again!"</p><p class="testimonial-author">- Lakshmi N.</p><p class="testimonial-location">Salem</p></div>
+                    <div class="testimonial-slide"><div class="testimonial-rating">★★★★★</div><p class="testimonial-text">"Very responsive customer service. We had to change our plan last minute and they accommodated without any extra charges."</p><p class="testimonial-author">- Anand K.</p><p class="testimonial-location">Trichy</p></div>
+                    <div class="testimonial-slide"><div class="testimonial-rating">★★★★★</div><p class="testimonial-text">"Best travel experience for Kanyakumari tour. The driver showed us all the spots and even suggested local food places."</p><p class="testimonial-author">- Divya S.</p><p class="testimonial-location">Chennai</p></div>
+                </div>
+                
+                <button class="carousel-btn carousel-prev" onclick="prevTestimonial()">‹</button>
+                <button class="carousel-btn carousel-next" onclick="nextTestimonial()">›</button>
+            </div>
+            
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <h2>Plan Your Spiritual Journey Today!</h2>
+        <p>Call us for customized temple tour packages & best vehicle rates</p>
+        <div class="cta-buttons">
+            <a href="tel:+9190877547753" class="btn-cta btn-cta-call"> Call Now</a>
+            <a href="https://wa.me/9190877547753" target="_blank" class="btn-cta btn-cta-wa">WhatsApp Us</a>
+        </div>
+    </section>
+
+    <!-- Footer with Contact Form and Location Map -->
+    <footer class="footer" id="contact">
+        <div class="footer-grid">
+            <!-- Company Info with Location Map -->
+            <div class="footer-col">
+                <h4>SA Travels</h4>
+                <p>Temple & Outdoor Tour Specialists</p>
+                <div class="contact-info">
+                    <p> No. 42, Gandhi Road, Kumbakonam - 612001</p>
+                    <p> <a href="tel:+9190877547753">+91 90805 47753</a></p>
+                    <p> <a href="mailto:satravels@templetours.com">satravels@templetours.com</a></p>
+                </div>
+                <!-- Google Map -->
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.456789012345!2d79.3774!3d10.9597!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b52d5e5e5e5e5e5%3A0x5e5e5e5e5e5e5e5e!2sKumbakonam%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <a href="https://maps.app.goo.gl/a4NFbguSJzttMLq18" target="_blank" class="location-link"> View on Google Maps →</a>
+                
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#vehicles">Vehicles</a>
+                <a href="temple.html">Destinations</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="footer-col">
+                <h4>Send Enquiry</h4>
+                <form class="contact-form" id="enquiryForm" onsubmit="submitEnquiry(event)">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="service">
+                            <option value="">Select Service</option>
+                            <option value="Temple Tour">Temple Tour</option>
+                            <option value="Vehicle Rental">Vehicle Rental</option>
+                            <option value="Outdoor Package">Outdoor Package</option>
+                            <option value="Custom Package">Custom Package</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" placeholder="Your Message..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn"> Send Enquiry</button>
+                </form>
+            </div>
+            
+            <!-- Social Media & Hours -->
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="bi bi-whatsapp"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+  <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+</svg></i></a>
+                    <a href="#"><i class="bi bi-facebook"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+  <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+</svg></i></a>
+                    <a href="#"><i class="bi bi-instagram"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+</svg></i></a>
+                    <a href="#"><i class="bi bi-telephone-fill"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-telephone-fill" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/>
+</svg></i></a>
+                </div>
+              
+                <div style="margin-top: 1.5rem;">
+                    <h4>24/7 Support</h4>
+                    <p>  Contact: +91 90805 47753</p>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2025 SA Travels — All rights reserved | Designed with  for devotees</p>
+        </div>
+    </footer>
+
+    <script>
+        // Main Slideshow
+        let slides = document.querySelectorAll('.slide');
+        let dots = document.querySelectorAll('.dot');
+        let currentIndex = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active-dot'));
+            slides[index].classList.add('active');
+            dots[index].classList.add('active-dot');
+            currentIndex = index;
+        }
+
+        function nextSlide() { showSlide((currentIndex + 1) % slides.length); }
+        function startAutoSlide() { if (slideInterval) clearInterval(slideInterval); slideInterval = setInterval(nextSlide, 5000); }
+        window.currentSlide = function(index) { clearInterval(slideInterval); showSlide(index); startAutoSlide(); };
+        startAutoSlide();
+
+        // Testimonials Carousel
+        let currentTestimonial = 0;
+        const testimonialSlider = document.getElementById('testimonialSlider');
+        const testimonials = document.querySelectorAll('.testimonial-slide');
+        const totalTestimonials = testimonials.length;
+        let autoSlideInterval;
+
+        function updateTestimonialSlider() {
+            if (testimonialSlider) {
+                testimonialSlider.style.transform = `translateX(-${currentTestimonial * 100}%)`;
+            }
+            updateDots();
+        }
+
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+            updateTestimonialSlider();
+            resetAutoSlide();
+        }
+
+        function prevTestimonial() {
+            currentTestimonial = (currentTestimonial - 1 + totalTestimonials) % totalTestimonials;
+            updateTestimonialSlider();
+            resetAutoSlide();
+        }
+
+        function goToTestimonial(index) {
+            currentTestimonial = index;
+            updateTestimonialSlider();
+            resetAutoSlide();
+        }
+
+        function updateDots() {
+            const dotsContainer = document.getElementById('carouselDots');
+            if (dotsContainer) {
+                dotsContainer.innerHTML = '';
+                for (let i = 0; i < totalTestimonials; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = 'carousel-dot';
+                    if (i === currentTestimonial) dot.classList.add('active-dot');
+                    dot.onclick = (function(idx) { return function() { goToTestimonial(idx); }; })(i);
+                    dotsContainer.appendChild(dot);
+                }
+            }
+        }
+
+        function startAutoSlideTestimonials() {
+            if (autoSlideInterval) clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(() => { nextTestimonial(); }, 4000);
+        }
+
+        function resetAutoSlide() {
+            if (autoSlideInterval) clearInterval(autoSlideInterval);
+            startAutoSlideTestimonials();
+        }
+
+        updateTestimonialSlider();
+        startAutoSlideTestimonials();
+
+        const carousel = document.querySelector('.testimonials-carousel');
+        if (carousel) {
+            carousel.addEventListener('mouseenter', () => { if (autoSlideInterval) clearInterval(autoSlideInterval); });
+            carousel.addEventListener('mouseleave', startAutoSlideTestimonials);
+        }
+
+        // Form Submission
+        function submitEnquiry(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+            
+            const whatsappMsg = ` SA Travels Enquiry %0A%0A Name: ${name}%0A Phone: ${phone}%0A🚐 Service: ${service}%0A💬 Message: ${message}%0A%0APlease share the best package details.`;
+            
+            window.open(`https://wa.me/9190877547753?text=${whatsappMsg}`, '_blank');
+            
+            // Reset form
+            document.getElementById('enquiryForm').reset();
+            alert('Thank you! We will contact you shortly via WhatsApp.');
+        }
+
+        window.submitEnquiry = submitEnquiry;
+
+        // Vehicle & Temple Functions
+        function bookVehicle(vehicleName) { 
+            alert(`🙏 SA Travels Enquiry\n\n🚐 Vehicle: ${vehicleName}\n\n📞 Call: +91 90805 47753\n💬 WhatsApp: +91 90805 47753`); 
+        }
+        
+        function planTrip(templeName) { 
+            alert(`🙏 SA Travels - Temple Tour Enquiry\n\n🛕 Temple: ${templeName}\n\n📞 Call: +91 90805 47753\n💬 WhatsApp: +91 90805 47753`); 
+        }
+        
+        window.bookVehicle = bookVehicle;
+        window.planTrip = planTrip;
+        window.nextTestimonial = nextTestimonial;
+        window.prevTestimonial = prevTestimonial;
+
+        function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('active'); }
+        function closeMenu() { document.getElementById('mobileMenu').classList.remove('active'); }
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === "#" || targetId === "") return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) { e.preventDefault(); targetElement.scrollIntoView({ behavior: 'smooth' }); closeMenu(); }
+            });
+        });
+    </script>
+</body>
+</html>
